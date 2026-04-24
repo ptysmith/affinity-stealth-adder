@@ -200,6 +200,9 @@
             <select id="affinity-source-select">
               <option value="Inbound">Inbound</option>
               <option value="Outbound" selected>Outbound</option>
+              <option value="">Select source...</option>
+              <option value="Inbound">Inbound</option>
+              <option value="Outbound">Outbound</option>
               <option value="VC Intro">VC Intro</option>
               <option value="Operator Intro">Operator Intro</option>
               <option value="Accelerator">Accelerator</option>
@@ -266,6 +269,7 @@
     updateSourceVisibility();
 
     document.getElementById('affinity-source-select').value = 'Outbound';
+    document.getElementById('affinity-source-select').value = '';
     document.getElementById('affinity-note-input').value = '';
     document.getElementById('affinity-duplicate-warning').style.display = 'none';
 
@@ -639,6 +643,13 @@
       if (data.targetList === 'master_deal') {
         const sourceSelect = document.getElementById('affinity-source-select');
         data.source = sourceSelect ? sourceSelect.value : 'Outbound';
+      // Require source for MDL additions
+      if (data.targetList === 'master_deal') {
+        const sourceSelect = document.getElementById('affinity-source-select');
+        if (!sourceSelect || !sourceSelect.value) {
+          throw new Error('Please select a source before adding to the Master Deal List.');
+        }
+        data.source = sourceSelect.value;
       }
 
       // Send to background script
